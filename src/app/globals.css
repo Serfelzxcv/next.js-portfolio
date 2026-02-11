@@ -19,8 +19,85 @@
   }
 }
 
+html,
+body {
+  height: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   Birds Layer (Hero)
+   ✅ Sin “teleport”: delay NEGATIVO + fill-mode
+   ✅ Desaparecen en la división: el contenedor (w split) tiene overflow hidden
+   ========================= */
+
+.hero-birds-layer {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Movimiento horizontal */
+.hero-bird-wrap {
+  position: absolute;
+  top: var(--top);
+  left: -120px;
+
+  animation: heroFly var(--duration) linear infinite;
+  animation-delay: var(--delay); /* ✅ usa valores negativos en JS */
+  animation-fill-mode: both;
+
+  will-change: left, opacity;
+}
+
+/* Sprite (aleteo) */
+.hero-bird-sprite {
+  width: 64px;
+  height: 64px;
+
+  background-image: url("/images/hero/birds_animation.png");
+  background-repeat: no-repeat;
+  background-size: 1022px 64px;
+
+  animation: heroFlap 0.85s steps(16) infinite;
+
+  transform: scale(var(--s));
+  transform-origin: left center;
+
+  /* Noche: más oscuras y visibles */
+  filter: brightness(0.35) contrast(1.8);
+  opacity: 0.95;
+
+  will-change: background-position, transform;
+}
+
+/* Vuelo: 100% = ancho del contenedor (split) */
+@keyframes heroFly {
+  0% {
+    left: -120px;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% + 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes heroFlap {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -1022px 0;
+  }
 }
