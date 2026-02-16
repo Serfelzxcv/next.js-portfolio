@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { greatVibes } from "@/lib/fonts";
@@ -209,7 +209,7 @@ export default function HomeHero() {
                     "
                     style={{ opacity: 0 }}
                   >
-                    Brochure
+                    curriculum vitae
                   </button>
                 </div>
               </div>
